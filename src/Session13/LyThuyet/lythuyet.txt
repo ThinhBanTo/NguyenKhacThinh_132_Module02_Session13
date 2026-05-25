@@ -1,0 +1,77 @@
+/*
+A.Collection:
+-Interface
+-Implement
+-Algorithm
+
+--> Hoat dong nhu Mang dong
+
+B.Generic: Tham so hoa voi moi kieu du lieu
+-Khong can ep kieu
+-Neu khong dung kieu du lieu --> Bao loi ngay lap tuc: toi uu hon Object
+-Quy uoc dat ten:
+    + T-type: kieu du lieu bat ky
+    + E-element (phan tu, thg dung trong collection)
+    + K-key (khoa)
+    + V-value
+    + N-Number
+
+    -Generic Class: class Tenlop<T>{...}
+    -Generic Method: public static <E> void printArray(E[] inputArray){....}
+    -Bounded Type Parameters: <T extends Number>
+    -Wildcards: ?
+        + Unbounded: <?>
+        + Upper Bounded Wildcard <? extends Type>  --> doc du lieu, ke thua Type
+        + Lower Bounded Wildcard: <? super Type>  --> add du lieu, lop cha Type
+    - Type Erasure (Xóa kiểu): chỉ ở biên dịch, khi runtime bị xóa bỏ đưa về dạng thuần túy
+
+    C. Interface List - kế thừa Collection
+    -ArrayList: mảng động, add động mở 50% capacity, đơn luồng, nhanh hơn vector
+    -Vector: mảng động, add động ở 100% capacity , đa luồng -an toàn (đợi luồng A xong mới B), chậm hơn
+    -LinkedList: Danh sách liên kêt, thêm xóa nhanh, tìm kiếm chậm vì phải duyệt từ đầu
+    -Các phương thức cốt lõi:
+        + 3.1. Nhóm phương thức Thêm (Add)
+            boolean add(E e): Thêm phần tử vào cuối danh sách.
+            void add(int index, E element): Chèn phần tử vào vị trí chỉ định. Các phần tử phía sau sẽ tự động lùi lại.
+            boolean addAll(Collection<? extends E> c): Thêm tất cả phần tử của một danh sách khác vào cuối danh sách hiện tại.
+        + 3.2. Nhóm phương thức Lấy thông tin (Get/Read)
+            E get(int index): Trả về phần tử tại vị trí chỉ định. Nếu chỉ số sai sẽ ném ngoại lệ IndexOutOfBoundsException.
+            int indexOf(Object o): Trả về chỉ số xuất hiện đầu tiên của phần tử o. Trả về -1 nếu không tìm thấy.
+            int lastIndexOf(Object o): Trả về chỉ số xuất hiện cuối cùng của phần tử o.
+            int size(): Trả về số lượng phần tử hiện có trong danh sách.
+            boolean contains(Object o): Kiểm tra xem danh sách có chứa phần tử o hay không.
+            boolean isEmpty(): Kiểm tra danh sách có rỗng không.
+        + 3.3. Nhóm phương thức Cập nhật (Update)
+           set(int index, E element): Thay thế phần tử tại vị trí index bằng giá trị element mới. Phương thức này trả về giá trị cũ vừa bị thay thế.
+        + 3.4. Nhóm phương thức Xóa (Remove)
+            E remove(int index): Xóa phần tử tại vị trí chỉ định và trả về phần tử vừa xóa. Các phần tử phía sau sẽ tự động dồn lên.
+            boolean remove(Object o): Xóa sự xuất hiện đầu tiên của phần tử o trong danh sách.
+            void clear(): Xóa toàn bộ các phần tử, làm rỗng danh sách.
+        + 3.5.  Nhóm phương thức Chuyển đổi và Tiện ích
+            Object[] toArray(): Chuyển đổi List thành mảng (Array).
+            List<E> subList(int fromIndex, int toIndex): Trả về một danh sách con từ vị trí from (bao gồm) đến to (không bao gồm).
+
+    -Duyệt qua list:
+        + Chạy for
+        + Dùng iterator: an toàn để xóa phần tử tránh lỗi
+        ListIterator<String> list=list.listIterator();  --> khoi tao mang iterator tu mang dau
+        while (iterator.hasNext()){
+        //nhay phan tu tiep theo
+        sout....
+        }
+
+    D. Map:
+    //duyet theo key
+    for (String key: map.keySet()){
+            sout
+     }
+    //duyet theo value
+    for (double value: map.value()){
+    sout
+    }
+    //duyet theo Entry (key,value)
+    for (Map.Entry<String,Double> entry: map.entrySet()){
+    sout
+    }
+
+ */
